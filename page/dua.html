@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#212529" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Dua</title>
+    <link rel="icon" type="image/svg+xml" href="../asset/icon.svg" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+    <style>
+      @font-face {
+        font-family: "IndoPak";
+        src: url("../asset/font-indopak.woff2") format("woff2");
+        font-display: swap;
+      }
+      .font-indopak {
+        font-family: "IndoPak", serif;
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous" defer></script>
+    <script type="module" src="../js/app.js"></script>
+  </head>
+
+  <body data-page="dua" class="pb-4">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-9 col-xl-8 d-flex flex-column gap-3">
+          <header class="sticky-top bg-body border-bottom border-secondary-subtle py-2 d-flex flex-column gap-2">
+            <nav class="nav nav-pills nav-fill gap-2 border-bottom border-secondary-subtle pb-2" aria-label="Primary">
+              <a class="nav-link fs-6 py-2 px-3 fw-medium" href="../">Namaz</a>
+              <a class="nav-link fs-6 py-2 px-3 fw-medium" href="quran.html">Quran</a>
+              <a class="nav-link active fs-6 py-2 px-3 fw-medium" href="dua.html" aria-current="page">Dua</a>
+            </nav>
+
+            <div class="d-flex align-items-center gap-2">
+              <button type="button" class="btn btn-outline-secondary py-2 px-2 px-sm-3 flex-shrink-0 text-nowrap" id="duaResetBtn">Reset</button>
+              <select class="form-select py-2 flex-grow-1 min-w-0" id="duaPicker" aria-label="Dua"></select>
+              <button type="button" class="btn btn-outline-secondary py-2 px-2 px-sm-3 font-monospace flex-shrink-0 text-nowrap" id="duaCountBtn" aria-label="Increment counter">
+                <span id="duaCount">0</span>
+              </button>
+            </div>
+          </header>
+
+          <main class="d-flex flex-column gap-3">
+            <h1 class="h6 fw-semibold text-uppercase text-body-secondary mb-0 text-truncate placeholder-glow" id="duaTitle"><span class="placeholder col-6"></span></h1>
+
+            <section>
+              <p class="display-2 lh-lg text-end font-indopak mb-0" lang="ar" dir="rtl" id="duaArabic"></p>
+            </section>
+
+            <section class="pt-3">
+              <h2 class="h6 fw-semibold text-uppercase text-body-secondary mb-3">Translation</h2>
+              <p class="fs-6 text-body-secondary lh-lg mb-0" id="duaTranslation"></p>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <template id="optionTemplate">
+      <option></option>
+    </template>
+
+    <template id="duaWordTemplate">
+      <span class="d-inline-block me-2"></span>
+    </template>
+  </body>
+</html>
