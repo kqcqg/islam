@@ -16,6 +16,7 @@ export function renderVerses(versesList, translationBody, verses) {
     }
 
     const arabicEl = verseEl.querySelector('[data-slot="arabic"]');
+    const lastIdx = verse.words.length - 1;
     verse.words.forEach(function (word, idx) {
       if (idx > 0) arabicEl.appendChild(document.createTextNode(' '));
       const wordEl = cloneTemplate('wordTemplate');
@@ -23,11 +24,20 @@ export function renderVerses(versesList, translationBody, verses) {
       if (word.audio_url) {
         wordEl.dataset.audio = word.audio_url;
       }
-      arabicEl.appendChild(wordEl);
+      if (verse.end_marker && idx === lastIdx) {
+        const groupEl = cloneTemplate('endGroupTemplate');
+        groupEl.appendChild(wordEl);
+        groupEl.appendChild(document.createTextNode('\u00A0'));
+        const markerEl = cloneTemplate('endMarkerTemplate');
+        markerEl.textContent = verse.end_marker;
+        groupEl.appendChild(markerEl);
+        arabicEl.appendChild(groupEl);
+      } else {
+        arabicEl.appendChild(wordEl);
+      }
     });
 
-    if (verse.end_marker) {
-      arabicEl.appendChild(document.createTextNode(' '));
+    if (verse.end_marker && verse.words.length === 0) {
       const markerEl = cloneTemplate('endMarkerTemplate');
       markerEl.textContent = verse.end_marker;
       arabicEl.appendChild(markerEl);
